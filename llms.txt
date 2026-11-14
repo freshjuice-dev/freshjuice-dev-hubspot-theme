@@ -4,9 +4,13 @@
 
 ## Getting started
 
-- Clone, `npm install`, `npm run build` to produce a deployable zip in `_dist/`.
-- `npm run start` watches source files and uploads to HubSpot via CLI.
-- `npm run upload:hubspot` uploads the compiled `theme/` directory to HubSpot CMS.
+- Clone, `npm ci`, `npm run build` to produce a deployable zip in `_dist/`. Installation sets up Husky hooks; jq is required by the hooks and post-fetch cleanup.
+- HubSpot CLI v8 is a local devDependency. Authenticate with `npx --no-install hs account auth`, then select a development account with `npx --no-install hs account use`. Credentials live in ~/.hscli/config.yml; follow the CLI migration prompt for legacy hubspot.config.yml files. Never commit credentials.
+- This is a classic HubL theme: use `hs cms upload`, `hs cms watch`, and `hs cms fetch`, not removed top-level commands or `hs project upload`.
+- `npm start` builds CSS/JS, uploads the full theme, then watches source files and uploads changes. This writes to HubSpot, not an offline preview.
+- `npm run upload:hubspot` rebuilds CSS/JS and uploads `theme/` to /FreshJuiceDEV. Fetch, upload and watch use this same remote folder; select the intended account first.
+- `npm run fetch:hubspot` overwrites local theme/ from /FreshJuiceDEV and strips module IDs. Back up local work first; bundled asset sources are not fetched.
+- `npm test` verifies CLI command parsing and paths offline without authenticating or uploading.
 
 ## Project structure
 
@@ -31,7 +35,7 @@
 
 ## Docs
 
-- [HubSpot CMS CLI](https://developers.hubspot.com/docs/cms/developer-reference/local-development-cli): Local development CLI commands (fetch, upload, watch)
+- [HubSpot CLI](https://developers.hubspot.com/docs/developer-tooling/local-development/hubspot-cli/reference): Local development CLI and account authentication
 - [HubL templating](https://developers.hubspot.com/docs/cms/hubl): HubL tags, filters, functions, and operators
 - [HubSpot modules](https://developers.hubspot.com/docs/cms/module-theme-development): Module and theme development guide
 - [Tailwind CSS 4](https://tailwindcss.com/docs): Utility-first CSS framework

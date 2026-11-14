@@ -5,9 +5,10 @@
   "main": "index.js",
   "scripts": {
     "clean": "rimraf './_temp' './_dist' && mkdir './_temp' './_dist'",
-    "fetch:hubspot": "hs fetch --overwrite /FreshJuice ./theme && ./scripts/post-fetch.sh",
-    "upload:hubspot": "hs upload ./theme /FreshJuiceDEV",
-    "watch:hubspot": "hs watch ./theme /FreshJuiceDEV",
+    "fetch:hubspot": "hs cms fetch --overwrite /FreshJuiceDEV ./theme && ./scripts/post-fetch.sh",
+    "preupload:hubspot": "run-s build:js build:tailwind",
+    "upload:hubspot": "hs cms upload ./theme /FreshJuiceDEV",
+    "watch:hubspot": "hs cms watch ./theme /FreshJuiceDEV --initial-upload",
     "watch:tailwind": "npx @tailwindcss/cli -i ./source/css/tailwind.css -o ./theme/css/tailwind.css --watch",
     "build:tailwind": "npx @tailwindcss/cli -i ./source/css/tailwind.css -o ./theme/css/tailwind.css",
     "watch:js": "npx esbuild ./source/js/main.js --outfile=./theme/js/main.js --bundle --watch",
@@ -16,7 +17,9 @@
     "version:patch": "./scripts/bump-theme-version.sh patch",
     "version:minor": "./scripts/bump-theme-version.sh minor",
     "version:major": "./scripts/bump-theme-version.sh major",
+    "prestart": "run-s build:js build:tailwind",
     "start": "run-p watch:*",
+    "test": "node --test scripts/cli.test.mjs",
     "build": "run-s clean build:js build:tailwind build:zip",
     "prepare": "husky"
   },
@@ -55,21 +58,25 @@
     "url": "https://github.com/freshjuice-dev/freshjuice-dev-hubspot-theme/issues"
   },
   "homepage": "https://github.com/freshjuice-dev/freshjuice-dev-hubspot-theme#readme",
+  "engines": {
+    "node": ">=24"
+  },
   "devDependencies": {
-    "@alpinejs/collapse": "^3.15.12",
-    "@alpinejs/focus": "^3.15.12",
-    "@alpinejs/intersect": "^3.15.12",
-    "@tailwindcss/cli": "^4.3.3",
-    "alpinejs": "^3.15.12",
-    "autoprefixer": "^10.5.4",
-    "esbuild": "^0.28.1",
+    "@alpinejs/collapse": "^3.17.5",
+    "@alpinejs/focus": "^3.17.5",
+    "@alpinejs/intersect": "^3.17.5",
+    "@hubspot/cli": "^8.18.0",
+    "@tailwindcss/cli": "^4.3.5",
+    "alpinejs": "^3.17.5",
+    "autoprefixer": "^10.6.2",
+    "esbuild": "^0.28.2",
     "flying-pages-module": "^2.1.4",
     "husky": "^9.1.7",
     "lite-youtube-embed": "^0.3.4",
-    "npm-run-all2": "^9.0.3",
-    "rimraf": "^6.1.3",
+    "npm-run-all2": "^9.0.4",
+    "rimraf": "^6.1.4",
     "slugify": "^1.6.9",
-    "tailwindcss": "^4.3.3",
+    "tailwindcss": "^4.3.5",
     "tailwindcss-safe-area": "^1.3.0"
   }
 }

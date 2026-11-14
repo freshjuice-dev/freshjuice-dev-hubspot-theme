@@ -21,24 +21,35 @@ While most HubSpot themes are heavy and bloated, FreshJuice DEV is intentionally
 
 ---
 
-## Getting Started
+## Getting started
 
 ### Prerequisites
 
 - [Node.js](https://nodejs.org/en/) (v24.0.0 or newer)
-- [HubSpot CMS CLI](https://developers.hubspot.com/docs/cms/developer-reference/local-development-cli)
+- A HubSpot CMS development account for uploads.
+- `jq` for the Git hooks and post-fetch cleanup (`brew install jq` on macOS).
+- The [HubSpot CLI](https://developers.hubspot.com/docs/developer-tooling/local-development/hubspot-cli/reference) is installed locally with the project's dependencies. A global installation is not required.
 
 ### Installation
 
 1. Clone the repo and `cd` into it.
-2. Run `npm install` (requires Node v24.0.0+).
-3. Run `npm run prepare` to install [Husky](https://typicode.github.io/husky/) hooks.
-4. For local development:
-   `npm run start` — runs Tailwind CSS, esbuild, and HubSpot CLI with file watching, rebuild, and live upload to HubSpot.
-5. For production build:
-   `npm run build` — builds Tailwind CSS and JavaScript.
-6. For uploading to HubSpot:
-   `npm run upload:hubspot` — uploads the theme via HubSpot CLI.
+2. Run `nvm use` if you use nvm, then `npm ci`. Installation also sets up the [Husky](https://typicode.github.io/husky/) hooks.
+3. Run `npx --no-install hs account auth` to authenticate, then `npx --no-install hs account use` to select your development account.
+4. Run `npm start` to build CSS and JavaScript, upload the whole theme, then watch and upload changes. This writes to your selected HubSpot account; it is not an offline preview.
+5. Run `npm run build` for a local build and a theme zip in `_dist/`.
+6. Run `npm run upload:hubspot` to rebuild CSS and JavaScript and upload `theme/` to `/FreshJuiceDEV`.
+
+### HubSpot CLI v8
+
+This is a classic HubL theme, not a HubSpot developer-platform project. Use `hs cms` commands, not `hs project upload`. CLI v8 removed the old `hs upload`, `hs watch`, and `hs fetch` commands.
+
+Authentication uses `~/.hscli/config.yml`. Follow the CLI's migration prompt if you have an older `hubspot.config.yml`; keep credentials out of Git. For environment-based authentication, use `HUBSPOT_ACCOUNT_ID`, not `HUBSPOT_PORTAL_ID`.
+
+All three npm scripts target `/FreshJuiceDEV`. Change that path in `package.json` if your theme has a different Design Tools folder. Select the intended account before uploading or watching. For a one-off upload to another configured account, use `npm run upload:hubspot -- --account ACCOUNT_NAME`.
+
+`npm run fetch:hubspot` overwrites local files in `theme/` with the remote theme, then removes portal-specific module IDs. Commit or back up local work first. Edit `source/css/` and `source/js/` for bundled assets; a fetch does not update those sources.
+
+Run `npm test` to check the CLI scripts offline. It checks command parsing and paths without authenticating or uploading.
 
 ---
 
