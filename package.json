@@ -68,7 +68,7 @@
     "@hubspot/cli": "^8.18.0",
     "@tailwindcss/cli": "^4.3.5",
     "alpinejs": "^3.17.5",
-    "autoprefixer": "^10.6.2",
+    "autoprefixer": "^10.7.1",
     "esbuild": "^0.28.2",
     "flying-pages-module": "^2.1.4",
     "husky": "^9.1.7",
