@@ -62,12 +62,12 @@
     "node": ">=24"
   },
   "devDependencies": {
-    "@alpinejs/collapse": "^3.17.5",
-    "@alpinejs/focus": "^3.17.5",
-    "@alpinejs/intersect": "^3.17.5",
+    "@alpinejs/collapse": "^3.17.6",
+    "@alpinejs/focus": "^3.17.6",
+    "@alpinejs/intersect": "^3.17.6",
     "@hubspot/cli": "^8.18.0",
     "@tailwindcss/cli": "^4.3.5",
-    "alpinejs": "^3.17.5",
+    "alpinejs": "^3.17.6",
     "autoprefixer": "^10.6.2",
     "esbuild": "^0.28.2",
     "flying-pages-module": "^2.1.4",
